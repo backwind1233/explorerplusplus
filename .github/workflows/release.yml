@@ -13,8 +13,36 @@ permissions:
   contents: write
 
 jobs:
+  cleanup:
+    name: Cleanup old artifacts
+    runs-on: ubuntu-latest
+    steps:
+      - name: Delete old artifacts to free storage
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const artifacts = await github.paginate(
+              github.rest.actions.listArtifactsForRepo,
+              {
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+              }
+            );
+
+            for (const artifact of artifacts) {
+              if (!artifact.expired) {
+                console.log(`Deleting artifact ${artifact.name} (id: ${artifact.id})`);
+                await github.rest.actions.deleteArtifact({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  artifact_id: artifact.id,
+                });
+              }
+            }
+
   build:
     name: Build ${{ matrix.platform }} (${{ matrix.configuration }})
+    needs: cleanup
     runs-on: windows-2022
     strategy:
       fail-fast: false
