@@ -6,6 +6,7 @@
 #include "DefaultSettingsOptionsPage.h"
 #include "Config.h"
 #include "MainResource.h"
+#include "ResourceLoader.h"
 #include "SetDefaultColumnsDialog.h"
 #include "SortModeMenuMappings.h"
 #include "ViewModeHelper.h"
