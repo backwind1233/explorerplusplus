@@ -69,7 +69,7 @@ jobs:
         with:
           name: test-results-${{ matrix.arch }}
           path: TestResults.xml
-          retention-days: 1
+          retention-days: 90
 
       - name: Package binaries
         shell: pwsh
@@ -100,7 +100,7 @@ jobs:
           path: |
             explorerpp_${{ matrix.arch }}.zip
             explorerpp_${{ matrix.arch }}_symbols.zip
-          retention-days: 1
+          retention-days: 90
 
       - name: Upload translations
         if: matrix.platform == 'x64'
@@ -108,7 +108,7 @@ jobs:
         with:
           name: explorerpp-translations
           path: explorerpp_translations.zip
-          retention-days: 1
+          retention-days: 90
 
   release:
     name: Create GitHub Release
